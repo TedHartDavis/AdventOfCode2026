@@ -50,7 +50,7 @@ traverseFromTo()
             counter=0
         fi
 
-        if [ "$currentChar" = "$to" ] && [ $hitStart = true ]; then
+        if [ "$currentChar" = "$to" ] && [ $hitStart = true ] && [ $counter -gt 0 ]; then
             # finish condition
             COMPLETED=true
         fi
@@ -72,7 +72,7 @@ while read -n 1 character; do
 
     toChar="$character"
     result="$(traverseFromTo $fromChar $toChar)"
-    echo "$result"
+    echo "$fromChar to $toChar: $result"
     TOTALCOUNTER=$((TOTALCOUNTER+result))
     #((TOTALCOUNTER+=result))
 done < "$INPUTFILE"
